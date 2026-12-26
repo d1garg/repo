@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- Passcode Gate (Sabse Pehle) -->
+  <div id="site-lock-overlay" class="site-lock-overlay" aria-modal="true" role="dialog">
+    <div class="site-lock-card">
+      <div class="site-lock-icon">🔒</div>
+      <h2>enter password</h2>
+      <p>Enter the secret passcode to open your surprise 💌</p>
+      <form id="site-lock-form" autocomplete="off">
+        <input
+          id="site-lock-input"
+          type="password"
+          placeholder="Enter passcode..."
+          required
+        />
+        <button id="site-lock-btn" type="submit" class="click-here-btn lock-submit-btn">
+          Unlock ✨
+        </button>
+      </form>
+      <span id="site-lock-error" class="site-lock-error"></span>
+    </div>
+  </div>
+
+  <!-- Section 1: Hero + Live Middle-Center Counter + 4 Floating Polaroids + CLICK HERE -->
+  <section id="hero-section" class="page-section active">
+    <div class="hero-stage">
+      <div id="hero-bg-photo" class="hero-bg-photo"></div>
+      <div class="hero-bg-shade"></div>
+
+      <!-- Left Red Display / Script Heading (Float + Smooth Hover Scale) -->
+      <div class="hero-copy float-text">
+        <h1 id="hero-title" class="script-heading">HAPPY<br>NEW<br>YEAR</h1>
+        <p id="hero-subtitle" class="hero-subline">TO MY PYAARA SA BACCHA</p>
+      </div>
+
+      <!-- Live Middle-Center New Year Counter -->
+      <div class="center-counter-box" id="center-counter">
+        <span class="center-counter-label">2027 COUNTDOWN</span>
+        <strong id="center-timer" class="center-counter-time">00d 00h 00m 00s</strong>
+      </div>
+
+      <!-- Right 4 Overlapping Floating Polaroids -->
+      <div class="collage-wrap">
+        <div class="polaroid-card p-card-1">
+          <div id="polaroid-photo-1" class="polaroid-img"></div>
+          <div id="polaroid-caption" class="polaroid-caption">DUGGU-MUGGU</div>
+        </div>
+
+        <div class="polaroid-card p-card-2">
+          <div id="polaroid-photo-2" class="polaroid-img"></div>
+        </div>
+
+        <div class="polaroid-card p-card-3">
+          <div id="polaroid-photo-3" class="polaroid-img"></div>
+        </div>
+
+        <div class="polaroid-card p-card-4">
+          <div id="polaroid-photo-4" class="polaroid-img"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Lavender Bar With Locked/Unlocked "CLICK HERE!" + Small Side Preview Button -->
+    <div class="bottom-bar">
+      <div class="bottom-bar-center">
+        <button id="click-here-btn" class="click-here-btn is-locked" type="button">🔒 CLICK HERE!</button>
+        <span id="lock-hint" class="lock-hint"></span>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Section 2: Next Section (Top-to-Bottom Side Photo Loops + Envelope + Clickable Moment Cards) -->
+  <section id="next-section" class="page-section next-section">
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+    <!-- Left & Right Vertical Looping Photo Strips (Top to Bottom) -->
+    <div class="side-marquee side-left" aria-hidden="true">
+      <div id="left-marquee-track" class="marquee-track"></div>
+    </div>
+
+    <div class="side-marquee side-right" aria-hidden="true">
+      <div id="right-marquee-track" class="marquee-track marquee-reverse"></div>
+    </div>
+
+    <div class="next-card">
+      <div class="next-top-row">
+        <span class="next-badge">2027 • Chapter 2</span>
+        <button id="back-to-hero-btn" class="back-pill-btn" type="button">← Back</button>
+      </div>
+
+      <h2 id="next-heading">Our Next Chapter — 2027</h2>
+      <p id="next-text" class="next-intro"></p>
+
+      <!-- Interactive Envelope / Letter Trigger -->
+      <div class="envelope-stage">
+        <div id="envelope-btn" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open love letter">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter-preview">
+            <span>For You 💌</span>
+          </div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-seal">❤</div>
+        </div>
+        <p class="envelope-hint">Tap the envelope to open your letter</p>
+      </div>
+
+      <!-- Clickable Moment Cards -->
+      <div class="gallery-header">
+        <h3>The moments I will never forget</h3>
+        <span class="gallery-sub">Click any card to open</span>
+      </div>
+      <div id="moment-cards-grid" class="moment-cards-grid"></div>
+
+      <!-- Button to go to Section 3 -->
+      <div class="next-footer-action">
+        <button id="go-to-final-btn" class="click-here-btn next-step-btn" type="button">NEXT →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Long Personal Letter + Bottom-to-Top Side Video Loops -->
+  <section id="final-section" class="page-section next-section">
+    <!-- Left & Right Vertical Looping Video Strips (Bottom to Top) -->
+    <div class="side-marquee side-left video-marquee" aria-hidden="true">
+      <div id="left-video-track" class="marquee-track video-track-up"></div>
+    </div>
+
+    <div class="side-marquee side-right video-marquee" aria-hidden="true">
+      <div id="right-video-track" class="marquee-track video-track-up video-reverse"></div>
+    </div>
+
+    <div class="next-card long-letter-card">
+      <div class="next-top-row">
+        <span class="next-badge">2027 • A Letter For You</span>
+        <button id="back-to-next-btn" class="back-pill-btn" type="button">← Back</button>
+      </div>
+
+      <div class="long-letter-paper">
+        <h2 id="long-letter-heading" class="long-letter-heading"></h2>
+        <div id="long-letter-body" class="long-letter-body"></div>
+        <p id="long-letter-signoff" class="letter-signoff"></p>
+      </div>
+
+      <div class="next-footer-action">
+        <button id="go-to-ch4-btn" class="click-here-btn next-step-btn" type="button">NEXT →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Sorry Note + Video Reveal Button + Closing Wish -->
+  <section id="chapter-4-section" class="page-section next-section">
+    <div class="next-card sorry-card">
+      <div class="next-top-row">
+        <span class="next-badge">2027 • From My Heart</span>
+        <button id="back-to-final-btn" class="back-pill-btn" type="button">← Back</button>
+      </div>
+
+      <div class="sorry-paper">
+        <h2 id="sorry-heading" class="sorry-heading"></h2>
+        <p id="sorry-body" class="sorry-body"></p>
+      </div>
+
+      <div class="sorry-video-action">
+        <button id="reveal-sorry-video-btn" class="click-here-btn sorry-video-btn" type="button">
+          Watch My Video 🎥
+        </button>
+      </div>
+
+      <div id="sorry-video-wrap" class="sorry-video-wrap" aria-hidden="true">
+        <video id="sorry-video" controls playsinline preload="metadata"></video>
+      </div>
+
+      <p id="jiyuu-final-wish" class="jiyuu-final-wish"></p>
+    </div>
+  </section>
+
+  <!-- Transparent Letter Modal (Envelope) -->
+  <div id="letter-modal" class="modal-overlay" aria-hidden="true">
+    <div class="letter-modal-card">
+      <div id="letter-modal-bg" class="letter-modal-bg"></div>
+      <div class="letter-modal-shade"></div>
+
+      <button id="close-letter-btn" class="modal-close-btn" type="button" aria-label="Close letter">✕</button>
+
+      <div class="letter-modal-content">
+        <span class="letter-tag">Happy New Year, 2027</span>
+        <h3 id="letter-title">To My Pyaara Sa Baccha,</h3>
+        <p id="letter-body" class="letter-body"></p>
+        <p id="letter-signoff" class="letter-signoff"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Moment Card Modal (Left Scrollable Text + Right Sticky Photo/Video) -->
+  <div id="moment-modal" class="modal-overlay" aria-hidden="true">
+    <div class="moment-modal-card">
+      <button id="close-moment-btn" class="modal-close-btn" type="button" aria-label="Close moment">✕</button>
+
+      <div class="moment-modal-split">
+        <div class="moment-modal-body">
+          <span id="moment-modal-tag" class="letter-tag"></span>
+          <h3 id="moment-modal-title"></h3>
+          <p id="moment-modal-text"></p>
+        </div>
+
+        <div id="moment-media-box" class="moment-media-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-audio" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
